@@ -1,0 +1,9 @@
+{
+  "name": "AFK Cloud Phone",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postStartCommand": "sudo apt-get update && sudo apt-get install -y adb wget && sudo docker run -itd --rm --privileged -p 5555:5555 --name phone redroid/redroid:11.0.0-latest && sudo docker run -itd --rm -p 8000:8000 --link phone:android scavin/ws-scrcpy",
+  "forwardPorts": [8000]
+}
